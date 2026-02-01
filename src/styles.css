@@ -1,0 +1,304 @@
+:root {
+  --bg: #0b0f17;
+  --panel: rgba(255, 255, 255, 0.06);
+  --panelBorder: rgba(255, 255, 255, 0.10);
+  --text: rgba(255, 255, 255, 0.92);
+  --muted: rgba(255, 255, 255, 0.65);
+  --green: #35d07f;
+  --amber: #ffbf3c;
+  --red: #ff4d4d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  background: radial-gradient(1200px 600px at 50% 20%, rgba(80, 110, 255, 0.25), transparent 60%),
+    radial-gradient(900px 500px at 20% 70%, rgba(53, 208, 127, 0.18), transparent 55%),
+    var(--bg);
+  color: var(--text);
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 16px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--panelBorder);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.header {
+  padding: 16px 16px 0 16px;
+}
+
+.h1 {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: 0.2px;
+}
+
+.sub {
+  margin: 6px 0 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.viewer {
+  padding: 16px;
+}
+
+/* Keep stage as-is */
+.stage {
+  overflow: visible;
+  /* so patch glow isn't clipped */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* Overlay parent MUST be same box as the image */
+.silWrap {
+  position: relative;
+
+  /* This ensures the silhouette ALWAYS fits fully (no head/toe clipping) */
+  height: 100%;
+  max-height: 100%;
+  max-width: 100%;
+
+  /* Keep it visually not too large */
+  width: min(78%, 560px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.silWrap img {
+  height: 100%;
+  width: auto;
+  /* this is the key: fit by height */
+  max-height: 100%;
+  max-width: 100%;
+  display: block;
+
+  opacity: 0.65;
+  filter: drop-shadow(0 16px 40px rgba(0, 0, 0, 0.55));
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Ensure inline SVG silhouette centers and scales inside the wrapper */
+.silWrap svg {
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  display: block;
+}
+
+
+.marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  transition: background-color 120ms linear;
+}
+
+.marker::after {
+  content: "";
+  position: absolute;
+  inset: -18px;
+  border-radius: 999px;
+
+  /* Organic halo made from layered radial gradients */
+  background:
+    radial-gradient(circle at var(--g1x, 50%) var(--g1y, 45%),
+      rgba(255, 255, 255, 0.85) 0%,
+      rgba(255, 255, 255, 0.40) 18%,
+      rgba(255, 255, 255, 0.00) 58%),
+    radial-gradient(circle at var(--g2x, 55%) var(--g2y, 55%),
+      rgba(255, 255, 255, 0.55) 0%,
+      rgba(255, 255, 255, 0.18) 22%,
+      rgba(255, 255, 255, 0.00) 60%),
+    radial-gradient(circle at var(--g3x, 48%) var(--g3y, 52%),
+      rgba(255, 255, 255, 0.40) 0%,
+      rgba(255, 255, 255, 0.12) 26%,
+      rgba(255, 255, 255, 0.00) 62%);
+
+  opacity: var(--glowOpacity, 0.18);
+  filter: blur(14px);
+  transform: scale(1.02);
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.marker.green {
+  background: var(--green);
+}
+
+.marker.amber {
+  background: var(--amber);
+}
+
+.marker.red {
+  background: var(--red);
+}
+
+.controls {
+  padding: 16px;
+  display: grid;
+  gap: 10px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  padding: 10px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.select {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.slider {
+  width: 100%;
+}
+
+.legend {
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+}
+
+.small {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.kv {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 6px 10px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.80);
+}
+
+.kv div:nth-child(odd) {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+@media (max-width: 920px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pulseRing {
+  position: absolute;
+  inset: -6px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  opacity: var(--pulseOpacity, 0);
+  transform: scale(var(--pulseScale, 1));
+  filter: blur(0.2px);
+  pointer-events: none;
+  animation: pulseWave 520ms ease-out infinite;
+  mix-blend-mode: screen;
+}
+
+@keyframes pulseWave {
+  0% {
+    transform: scale(calc(var(--pulseScale, 1) * 0.9));
+    opacity: calc(var(--pulseOpacity, 0) * 0.9);
+  }
+
+  100% {
+    transform: scale(calc(var(--pulseScale, 1) * 1.35));
+    opacity: 0;
+  }
+}
+
+/* SVG patch styling (region-based overlay) */
+.jlPatch {
+  transition: opacity 120ms linear, filter 120ms linear;
+  opacity: var(--patchOpacity, 0);
+  filter: drop-shadow(0 0 calc(var(--patchGlow, 0px)) rgba(255, 255, 255, 0.75));
+}
+
+/* Make spike pulses feel like a quick “shock” */
+.jlPatchPulse {
+  animation: jlPulse 520ms ease-out infinite;
+  opacity: var(--pulseOpacity, 0);
+}
+
+@keyframes jlPulse {
+  0% {
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.85));
+  }
+
+  60% {
+    filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.55));
+  }
+
+  100% {
+    filter: drop-shadow(0 0 0px rgba(255, 255, 255, 0.0));
+  }
+}
